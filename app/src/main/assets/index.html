@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' data:">
+<title>北航校园生活记账本</title><link rel="stylesheet" href="style.css"></head>
+<body><header><span class="mark" aria-hidden="true">¥</span><strong>北航校园生活记账本</strong></header>
+<main>
+<section id="book" class="page">
+<div class="heading"><h1>我的账本</h1><input aria-label="账本月份" id="month" type="month"></div>
+<div class="hero"><span>本月支出</span><strong id="spent"></strong><div class="budgetLine"><span id="budgetInfo"></span><button id="budgetBtn">设置预算</button></div><progress id="budgetBar" max="100" value="0"></progress><small id="remaining"></small></div>
+<div class="heading"><h2>收支明细</h2><button id="addRow" class="primary">＋ 记一笔</button></div>
+<div class="filters"><select id="range" aria-label="查看周期"><option>按月</option><option>按日</option></select><input type="date" id="day" aria-label="查看日期" hidden><select id="category" aria-label="类别筛选"></select></div>
+<p id="summary" class="summary"></p><div id="rows" class="list"></div>
+<div class="heading"><h2>分类占比</h2><select id="chartType" aria-label="图表类型"><option>支出</option><option>收入</option></select></div><div id="chart" class="card"></div>
+</section>
+<section id="bills" class="page" hidden><div class="heading"><h1>缴费计划</h1><button class="primary" id="addBill">＋ 新计划</button></div><p class="hint">标记已缴只更新计划状态。实际付款后可在账本记一笔。</p><div id="billList" class="list"></div>
+<div class="card"><h2>系统提醒</h2><p id="permissions" class="hint"></p><div class="actions"><button id="allowNotify" hidden>开启通知</button><button id="allowExact" hidden>允许准时提醒</button></div></div></section>
+<section id="review" class="page" hidden><div class="heading"><h1>消费回顾</h1><input type="month" id="reviewMonth" aria-label="回顾月份"></div><div class="card"><h2>本月统计依据</h2><p id="facts" class="facts"></p><button class="primary" id="generate">用大模型生成回顾</button><p class="hint">仅发送下列月份对应的汇总数字和类别。单笔备注保留在手机上。</p></div>
+<div class="card"><label for="draft">月度回顾与预算建议</label><textarea id="draft" rows="7" placeholder="生成后可在这里修改，也可以自己写。"></textarea><p id="draftStatus" class="hint"></p><button id="saveDraft">保存回顾</button><details id="sourceDetails"><summary>查看生成时的统计</summary><p id="sourceFacts" class="facts"></p></details></div></section>
+<section id="settings" class="page" hidden><h1>设置</h1><div class="card"><h2>模型连接</h2><label for="endpoint">接口 URL</label><input id="endpoint" type="url" placeholder="https://服务地址/v1"><label for="model">模型名</label><input id="model" placeholder="服务商提供的模型 ID"><label for="key">API Key</label><input type="password" id="key" autocomplete="off" placeholder="仅本次打开期间使用"><p class="hint">使用兼容 Chat Completions 的 HTTPS 接口。每生成一次调用一次，最多请求 900 个输出 token，按服务商规则计费。</p><button id="saveSettings">保存模型设置</button></div>
+<div class="card"><h2>账目文件</h2><p class="hint">CSV 包含全部收支明细。导入时按记录编号查重，保留原有账目。</p><div class="actions"><button id="load">导入 CSV</button><button id="export">导出 CSV</button></div><p id="importInfo" class="facts"></p></div>
+<div class="card"><h2>课程演示数据</h2><p class="hint">添加 5 笔虚构账目到当前查看月份，用于核对图表和预算。</p><button id="demo">添加示例账目</button></div></section>
+</main><nav aria-label="主导航"><button data-page="book">账本</button><button data-page="bills">缴费</button><button data-page="review">回顾</button><button data-page="settings">设置</button></nav>
+<div id="editor" hidden><form id="form"><div class="heading"><h2 id="formTitle"></h2><button type="button" id="close">关闭</button></div><div id="fields"></div><p id="error" role="alert"></p><button class="primary" type="submit">保存</button></form></div><div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="app.js"></script></body></html>
